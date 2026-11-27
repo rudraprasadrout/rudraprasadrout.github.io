@@ -26,6 +26,9 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@700;800&family=Caveat:wght@600;700&family=Bebas+Neue&family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet">
+  
+ <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet">
+
   <style>
     :root {
       --bg: #f6f7fb;
@@ -305,19 +308,30 @@
       border-bottom: 1px solid var(--line)
     }
 
-    .hero-tagline {
-      position: absolute;
-      top: 108px;
-      left: clamp(20px, 5vw, 72px);
-      max-width: 255px;
-      font-size: .98rem;
-      line-height: 1.48;
-      font-weight: 400;
-      color: #2d2c63;
-      margin: 0;
-      z-index: 15;
-      animation: fadeUp .7s var(--ease) .06s both
-    }
+    
+.hero-tagline {
+    position: absolute;
+    top: 108px;
+    left: clamp(20px, 5vw, 72px);
+
+    max-width: 620px;
+
+    font-family: "Tiro Devanagari Sanskrit", serif;
+    font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: .02em;
+
+    color: var(--acc);
+    margin: 0;
+
+    z-index: 15;
+
+    text-shadow: 0 3px 18px rgba(39, 68, 214, .12);
+
+    animation: fadeUp .7s var(--ease) .06s both;
+}
+
 
     .hero-centerpiece {
       position: relative;
@@ -2482,12 +2496,15 @@
         min-height: 100svh
       }
 
-      .hero-tagline {
-        text-align: center;
-        margin: 6px auto 0;
-        font-size: .92rem;
-        max-width: 34ch
-      }
+      
+.hero-tagline {
+    text-align: center;
+    margin: 6px auto 0;
+    font-size: clamp(1.35rem, 5vw, 1.8rem);
+    max-width: 90%;
+    line-height: 1.6;
+}
+
 
       .hero-centerpiece {
         padding: 36px 0 84px
