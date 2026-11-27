@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>All Projects — Rudra Prasad Rout</title>
 <meta name="description" content="Complete project archive of Rudra Prasad Rout — Data Science, Machine Learning, Computer Vision, and Python web applications.">
+<meta property="og:title" content="All Projects — Rudra Prasad Rout">
+<meta property="og:description" content="Complete project archive of Rudra Prasad Rout — Data Science, Machine Learning, Computer Vision, and Python web applications.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rudraprasadrout.github.io/projects.html">
+<meta property="og:image" content="https://rudraprasadrout.github.io/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rudraprasadrout.github.io/preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -42,15 +51,38 @@ h1,h2{font-family:"Space Grotesk",system-ui,sans-serif}
 .p-num{font-size:1.02rem;font-weight:700;color:var(--ink);padding-bottom:9px;border-bottom:2px solid var(--acc);width:26px;line-height:1.1;font-variant-numeric:tabular-nums}
 .p-meta h2{margin:0;font-size:1.04rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);line-height:1.25}
 .p-meta span{display:block;font-size:.92rem;color:#3d3c74;margin-top:3px;line-height:1.35}
-.p-shot{aspect-ratio:4/3.5;border-radius:8px;background:#e8ecf6;border:1px solid var(--line);overflow:hidden;margin-bottom:16px;display:flex;align-items:center;justify-content:center;transition:transform .28s var(--ease),box-shadow .28s var(--ease),border-color .2s}
+.p-shot{aspect-ratio:4/3.5;border-radius:8px;background:#e8ecf6;border:1px solid var(--line);overflow:hidden;margin-bottom:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .28s var(--ease),box-shadow .28s var(--ease),border-color .2s}
 .p-card:hover{transform:translateY(-4px);border-color:#b8c4ec;box-shadow:0 22px 42px -22px rgba(28,26,107,.24)}
-.p-shot svg{width:100%;height:100%;display:block}
+.p-shot svg,.p-shot img{width:100%;height:100%;display:block;transition:transform .45s var(--ease)}
+.p-shot img{object-fit:cover;object-position:center}
+.p-card:hover .p-shot img{transform:scale(1.025)}
 .p-desc{font-size:.97rem;line-height:1.62;color:#2b2a63;margin:0 0 12px}
 .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px;margin-bottom:6px}
 .tags span{font-size:.84rem;font-weight:500;padding:4px 10px;border-radius:7px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
 .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto;padding-top:12px}
 
 footer{max-width:1200px;margin:auto;padding:24px 28px 42px;border-top:1px solid var(--line);font-size:.9rem;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+.cert-modal{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(16,14,68,.58);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .22s var(--ease)}
+.cert-modal.open{opacity:1;pointer-events:auto}
+.cert-dialog{width:min(100%,860px);max-height:90svh;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 28px 64px -20px rgba(16,14,68,.42);display:flex;flex-direction:column;overflow:hidden;transform:translateY(10px) scale(.98);transition:transform .24s var(--ease)}
+.cert-modal.open .cert-dialog{transform:translateY(0) scale(1)}
+.cert-m-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.cert-m-head h3{margin:0;font-size:1.06rem;color:var(--ink)}
+.cert-m-close{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1.2rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s}
+.cert-m-close:hover{background:#eef2ff;border-color:var(--acc);color:var(--acc)}
+.cert-m-body{padding:18px 20px;background:var(--bg);overflow:auto;display:flex;align-items:center;justify-content:center;min-height:240px}
+.cert-m-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--line);background:var(--card)}
+.cert-m-note{font-size:.86rem;color:var(--soft)}
+.cert-m-actions{display:flex;align-items:center;gap:10px}
+.case-grid{display:grid;gap:14px;width:100%}
+.case-shot{width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.case-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.case-block{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.case-block h4{margin:0 0 6px;font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--acc)}
+.case-block p{margin:0;font-size:.96rem;line-height:1.6;color:#1f1e54}
+.case-stack{display:flex;flex-wrap:wrap;gap:7px}
+.case-stack span{font-size:.84rem;font-weight:600;padding:4px 11px;border-radius:8px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
 
 @media(max-width:960px){
   .proj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -82,7 +114,10 @@ footer{max-width:1200px;margin:auto;padding:24px 28px 42px;border-top:1px solid 
       <h1>All Projects</h1>
       <p>Complete archive of machine learning models, computer vision pipelines, and deployed Python web applications.</p>
     </div>
-    <a class="btn" href="index.html#projects">← Back to Home</a>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn primary" href="https://github.com/rudraprasadrout?tab=stars" target="_blank" rel="noopener">More Projects on GitHub ↗</a>
+      <a class="btn" href="index.html#projects">← Back to Home</a>
+    </div>
   </div>
 
   <div class="proj-grid">
@@ -94,27 +129,14 @@ footer{max-width:1200px;margin:auto;padding:24px 28px 42px;border-top:1px solid 
           <span>92.59% Accuracy · 91.34% ROC-AUC</span>
         </div>
       </div>
-      <div class="p-shot" aria-hidden="true">
-        <svg viewBox="0 0 320 280" fill="none">
-          <rect width="320" height="280" fill="#e8ecf6"/>
-          <g transform="translate(34,26) rotate(-2)">
-            <rect width="252" height="236" rx="12" fill="#13162d"/>
-            <circle cx="22" cy="18" r="3" fill="#5c7cfa"/><text x="32" y="21" fill="#aab4e8" font-size="9" font-family="sans-serif" font-weight="700">HEARTSENSE AI</text>
-            <rect x="18" y="36" width="128" height="72" rx="8" fill="#1d2244"/>
-            <text x="28" y="54" fill="#8d99d4" font-size="8" font-family="sans-serif">ROC-AUC SCORE</text>
-            <text x="28" y="82" fill="#ffffff" font-size="22" font-family="sans-serif" font-weight="700">91.34%</text>
-            <text x="28" y="98" fill="#6ee7b7" font-size="8.5" font-family="sans-serif">92.59% Accuracy</text>
-            <circle cx="196" cy="72" r="28" stroke="#2d3464" stroke-width="8"/>
-            <circle cx="196" cy="72" r="28" stroke="#5c7cfa" stroke-width="8" stroke-dasharray="146 30" stroke-linecap="round"/>
-            <rect x="18" y="122" width="216" height="94" rx="8" fill="#1d2244"/>
-            <path d="M30 198 L66 184 L98 188 L134 156 L170 162 L218 138" stroke="#5c7cfa" stroke-width="3" stroke-linecap="round"/>
-            <rect x="30" y="134" width="68" height="14" rx="4" fill="#2744d6"/><text x="38" y="144" fill="#fff" font-size="7.5" font-family="sans-serif">13 Biomarkers</text>
-          </g>
-        </svg>
+      <div class="p-shot">
+        <img src="projects/heartsense.png" alt="HeartSense AI cardiovascular risk prediction interface" loading="lazy">
       </div>
       <p class="p-desc">Early cardiovascular risk screening from 13 clinical biomarkers with Logistic Regression, served via Flask API &amp; TailwindCSS UI.</p>
       <div class="tags"><span>Python</span><span>scikit-learn</span><span>Flask</span><span>TailwindCSS</span></div>
       <div class="actions">
+        <button class="btn primary case-btn" type="button" data-case="heartsense">Case Study</button>
+        <a class="btn" href="index.html">Live Demo</a>
         <a class="btn" href="https://github.com/rudraprasadrout/HeartDiseasePredictor" target="_blank" rel="noopener">GitHub</a>
       </div>
     </article>
@@ -127,28 +149,14 @@ footer{max-width:1200px;margin:auto;padding:24px 28px 42px;border-top:1px solid 
           <span>Top 8 / 3,700+ Teams · TechNova 3.0</span>
         </div>
       </div>
-      <div class="p-shot" aria-hidden="true">
-        <svg viewBox="0 0 320 280" fill="none">
-          <rect width="320" height="280" fill="#e8ecf6"/>
-          <rect x="32" y="34" width="256" height="224" rx="10" fill="#ffffff" stroke="#cfd6eb"/>
-          <rect x="32" y="34" width="256" height="26" rx="10" fill="#f4f6fc"/>
-          <circle cx="48" cy="47" r="3" fill="#2744d6"/><text x="58" y="50" fill="#1c1a6b" font-size="8.5" font-family="sans-serif" font-weight="700">BMC CIVIC VISION</text>
-          <text x="48" y="88" fill="#1c1a6b" font-size="16" font-family="sans-serif" font-weight="700">Privacy-first</text>
-          <text x="48" y="108" fill="#2744d6" font-size="16" font-family="sans-serif" font-weight="700">waste triage.</text>
-          <rect x="48" y="122" width="112" height="58" rx="7" fill="#13162d"/>
-          <rect x="64" y="134" width="34" height="26" rx="4" stroke="#5c7cfa" stroke-width="1.5" stroke-dasharray="3 2"/>
-          <text x="106" y="152" fill="#fff" font-size="8" font-family="sans-serif">YuNet Blur</text>
-          <rect x="170" y="122" width="102" height="58" rx="7" fill="#eef2ff"/>
-          <text x="180" y="142" fill="#1c1a6b" font-size="8.5" font-family="sans-serif" font-weight="700">Pixtral AI</text>
-          <text x="180" y="158" fill="#4b4a86" font-size="8" font-family="sans-serif">20m Geo Dedup</text>
-          <rect x="48" y="194" width="64" height="20" rx="5" fill="#2744d6"/><text x="62" y="207" fill="#fff" font-size="8" font-family="sans-serif">English</text>
-          <rect x="118" y="194" width="54" height="20" rx="5" fill="#e8ecf6"/><text x="134" y="207" fill="#1c1a6b" font-size="8" font-family="sans-serif">Odia</text>
-          <rect x="178" y="194" width="54" height="20" rx="5" fill="#e8ecf6"/><text x="193" y="207" fill="#1c1a6b" font-size="8" font-family="sans-serif">Hindi</text>
-        </svg>
+      <div class="p-shot">
+        <img src="certs/technova-team.jpg" alt="SwachhLens team at ESSPL TechNova 3.0" loading="lazy">
       </div>
       <p class="p-desc">Civic waste reporting for Bhubaneswar Municipal Corp with Mistral Pixtral classification, OpenCV YuNet/Haar face &amp; license plate blurring, 20m geolocation deduplication, regional voice transcription &amp; summarization, and English, Odia &amp; Hindi support.</p>
       <div class="tags"><span>Pixtral AI</span><span>OpenCV</span><span>Python</span><span>Multilingual UI</span></div>
       <div class="actions">
+        <button class="btn primary case-btn" type="button" data-case="swachhlens">Case Study</button>
+        <a class="btn" href="index.html">Live Demo</a>
         <a class="btn" href="https://github.com/rudraprasadrout/swatchha_lense_technova_3.0_UpworldDevs" target="_blank" rel="noopener">GitHub</a>
       </div>
     </article>
@@ -161,29 +169,14 @@ footer{max-width:1200px;margin:auto;padding:24px 28px 42px;border-top:1px solid 
           <span>XGBoost Pipeline · Live on Render</span>
         </div>
       </div>
-      <div class="p-shot" aria-hidden="true">
-        <svg viewBox="0 0 320 280" fill="none">
-          <rect width="320" height="280" fill="#e8ecf6"/>
-          <g transform="translate(64,22) rotate(4)">
-            <rect width="192" height="244" rx="22" fill="#13162d" stroke="#2d3464" stroke-width="3"/>
-            <rect x="68" y="10" width="56" height="8" rx="4" fill="#232852"/>
-            <text x="20" y="46" fill="#aab4e8" font-size="8.5" font-family="sans-serif">ESTIMATED VALUE</text>
-            <text x="20" y="76" fill="#ffffff" font-size="22" font-family="sans-serif" font-weight="700">₹68,450</text>
-            <rect x="20" y="92" width="152" height="34" rx="8" fill="#1d2244"/>
-            <text x="30" y="113" fill="#8d99d4" font-size="8.5" font-family="sans-serif">16GB RAM · RTX 4050 · 512GB</text>
-            <rect x="20" y="136" width="152" height="84" rx="8" fill="#1d2244"/>
-            <rect x="34" y="182" width="18" height="26" rx="3" fill="#3a4db8"/>
-            <rect x="62" y="168" width="18" height="40" rx="3" fill="#4f67e8"/>
-            <rect x="90" y="152" width="18" height="56" rx="3" fill="#5c7cfa"/>
-            <rect x="118" y="162" width="18" height="46" rx="3" fill="#4f67e8"/>
-            <rect x="146" y="146" width="18" height="62" rx="3" fill="#829aff"/>
-          </g>
-        </svg>
+      <div class="p-shot">
+        <img src="projects/laptop-predictor.png" alt="Laptop Predictor Streamlit price estimation interface" style="object-position:center top" loading="lazy">
       </div>
       <p class="p-desc">Predicting used laptop prices from messy spec sheets using scikit-learn ColumnTransformers, Random Forest, and XGBoost pipelines in Streamlit.</p>
       <div class="tags"><span>Python</span><span>scikit-learn</span><span>XGBoost</span><span>Streamlit</span></div>
       <div class="actions">
-        <a class="btn primary" href="https://laptop-price-predictor-a58u.onrender.com" target="_blank" rel="noopener">Live Demo</a>
+        <button class="btn primary case-btn" type="button" data-case="laptop">Case Study</button>
+        <a class="btn" href="https://laptop-price-predictor-a58u.onrender.com" target="_blank" rel="noopener">Live Demo</a>
         <a class="btn" href="https://github.com/rudraprasadrout/laptop-price-predictor" target="_blank" rel="noopener">GitHub</a>
       </div>
     </article>
@@ -196,22 +189,14 @@ footer{max-width:1200px;margin:auto;padding:24px 28px 42px;border-top:1px solid 
           <span>SIH 2026 · Problem ID 26028</span>
         </div>
       </div>
-      <div class="p-shot" aria-hidden="true">
-        <svg viewBox="0 0 320 280" fill="none">
-          <rect width="320" height="280" fill="#e8ecf6"/>
-          <rect x="28" y="30" width="264" height="220" rx="12" fill="#13162d"/>
-          <text x="46" y="56" fill="#aab4e8" font-size="8.5" font-family="sans-serif" font-weight="700">NORTH EAST ROUTE GRAPH</text>
-          <path d="M56 184 Q112 110 162 140 T262 96" stroke="#5c7cfa" stroke-width="3" stroke-linecap="round"/>
-          <path d="M56 184 Q124 202 186 168 T262 96" stroke="#364285" stroke-width="2" stroke-dasharray="4 4"/>
-          <circle cx="56" cy="184" r="6" fill="#6ee7b7"/>
-          <circle cx="162" cy="140" r="6" fill="#fbbf24"/>
-          <circle cx="262" cy="96" r="6" fill="#5c7cfa"/>
-          <rect x="46" y="204" width="112" height="26" rx="6" fill="#1d2244"/><text x="58" y="221" fill="#fff" font-size="8.5" font-family="sans-serif">Alternate Path Active</text>
-        </svg>
+      <div class="p-shot">
+        <img src="certs/sih-2026-demo.jpg" alt="PathNER SIH 2026 hackathon team demo" loading="lazy">
       </div>
       <p class="p-desc">Tracking road disruptions and freight bottlenecks across North East India with Flask backend APIs and multimodal routing workflows.</p>
       <div class="tags"><span>Python</span><span>Flask</span><span>Routing</span></div>
       <div class="actions">
+        <button class="btn primary case-btn" type="button" data-case="pathner">Case Study</button>
+        <a class="btn" href="index.html">Live Demo</a>
         <a class="btn" href="https://github.com/rudraprasadrout/NER_Smart_logistic_AI_Platform_UpWorld_Devs_SIH_2026" target="_blank" rel="noopener">GitHub</a>
       </div>
     </article>
@@ -224,23 +209,14 @@ footer{max-width:1200px;margin:auto;padding:24px 28px 42px;border-top:1px solid 
           <span>120 Years (1896–2016) · Live</span>
         </div>
       </div>
-      <div class="p-shot" aria-hidden="true">
-        <svg viewBox="0 0 320 280" fill="none">
-          <rect width="320" height="280" fill="#e8ecf6"/>
-          <rect x="28" y="30" width="264" height="220" rx="12" fill="#ffffff" stroke="#cfd6eb"/>
-          <text x="46" y="58" fill="#2744d6" font-size="8.5" font-family="sans-serif" font-weight="700">1896 – 2016 DATASET</text>
-          <text x="46" y="82" fill="#1c1a6b" font-size="16" font-family="sans-serif" font-weight="700">Medal Analytics</text>
-          <rect x="46" y="106" width="32" height="114" rx="4" fill="#d8e0fa"/>
-          <rect x="88" y="132" width="32" height="88" rx="4" fill="#9fb2f7"/>
-          <rect x="130" y="96" width="32" height="124" rx="4" fill="#2744d6"/>
-          <rect x="172" y="148" width="32" height="72" rx="4" fill="#9fb2f7"/>
-          <rect x="214" y="116" width="32" height="104" rx="4" fill="#5c7cfa"/>
-        </svg>
+      <div class="p-shot">
+        <img src="projects/olympics.jpg" alt="Olympics Explorer — Overall Tally Streamlit dashboard" loading="lazy">
       </div>
       <p class="p-desc">Interactive exploration of 120 years of Olympic athlete and medal records using multi-filter Pandas aggregations and Plotly in Streamlit.</p>
       <div class="tags"><span>Python</span><span>Pandas</span><span>Plotly</span><span>Streamlit</span></div>
       <div class="actions">
-        <a class="btn primary" href="https://olympics-analysis-web-app-0v23.onrender.com/" target="_blank" rel="noopener">Live Demo</a>
+        <button class="btn primary case-btn" type="button" data-case="olympics">Case Study</button>
+        <a class="btn" href="https://olympics-analysis-web-app-0v23.onrender.com/" target="_blank" rel="noopener">Live Demo</a>
         <a class="btn" href="https://github.com/rudraprasadrout/Olympics_analysis_web_app" target="_blank" rel="noopener">GitHub</a>
       </div>
     </article>
@@ -253,29 +229,123 @@ footer{max-width:1200px;margin:auto;padding:24px 28px 42px;border-top:1px solid 
           <span>Live 1st-Innings Projection</span>
         </div>
       </div>
-      <div class="p-shot" aria-hidden="true">
-        <svg viewBox="0 0 320 280" fill="none">
-          <rect width="320" height="280" fill="#e8ecf6"/>
-          <rect x="28" y="30" width="264" height="220" rx="12" fill="#13162d"/>
-          <text x="46" y="56" fill="#aab4e8" font-size="8.5" font-family="sans-serif" font-weight="700">IPL SCORE PROJECTION</text>
-          <text x="46" y="92" fill="#ffffff" font-size="26" font-family="sans-serif" font-weight="700">194 / 4</text>
-          <text x="148" y="90" fill="#6ee7b7" font-size="10" font-family="sans-serif">Projected 20.0 ov</text>
-          <path d="M46 198 L94 176 L142 162 L190 132 L258 108" stroke="#5c7cfa" stroke-width="3.5" stroke-linecap="round"/>
-          <rect x="46" y="210" width="84" height="20" rx="5" fill="#1d2244"/><text x="58" y="223" fill="#aab4e8" font-size="8" font-family="sans-serif">Venue + Form</text>
-        </svg>
+      <div class="p-shot">
+        <img src="projects/cricscore.jpg" alt="CRICSCORE — AI-Powered Score Forecasting app" loading="lazy">
       </div>
       <p class="p-desc">Projecting final 1st-innings IPL totals mid-match as overs and wickets evolve using Linear Regression on historical venue data.</p>
       <div class="tags"><span>Python</span><span>scikit-learn</span><span>Streamlit</span></div>
       <div class="actions">
+        <button class="btn primary case-btn" type="button" data-case="cricscore">Case Study</button>
+        <a class="btn" href="index.html">Live Demo</a>
         <a class="btn" href="https://github.com/rudraprasadrout/Cricket_score_predictor_CRICSCORE" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </article>
+
+    <article class="p-card">
+      <div class="p-head">
+        <span class="p-num">07</span>
+        <div class="p-meta">
+          <h2>CityZen</h2>
+          <span>SIH 2025 Top 50 · Civic Data Platform</span>
+        </div>
+      </div>
+      <div class="p-shot">
+        <img src="projects/cityzen.jpg" alt="CityZen — Turning Complaints into Data, and Data into Solutions" loading="lazy">
+      </div>
+      <p class="p-desc">Multilingual citizen grievance reporting &amp; analytics platform built for SIH 2025 (Team Leader &amp; Data Architect), turning civic complaints into actionable heatmaps and routed workflows.</p>
+      <div class="tags"><span>Python</span><span>Analytics</span><span>SIH 2025</span></div>
+      <div class="actions">
+        <button class="btn primary case-btn" type="button" data-case="cityzen">Case Study</button>
+        <a class="btn" href="index.html">Live Demo</a>
+        <a class="btn" href="https://github.com/rudraprasadrout" target="_blank" rel="noopener">GitHub</a>
       </div>
     </article>
   </div>
 </main>
 
+<div class="cert-modal" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseMTitle" hidden>
+  <div class="cert-dialog">
+    <div class="cert-m-head">
+      <h3 id="caseMTitle">Project Case Study</h3>
+      <button class="cert-m-close" id="caseMClose" type="button" aria-label="Close case study">&times;</button>
+    </div>
+    <div class="cert-m-body" id="caseMBody"></div>
+    <div class="cert-m-foot">
+      <span class="cert-m-note" id="caseMMeta"></span>
+      <div class="cert-m-actions">
+        <a class="btn" id="caseMLive" href="#" target="_blank" rel="noopener" style="display:none">Live Demo ↗</a>
+        <a class="btn primary" id="caseMGh" href="#" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <footer>
   <span>Rudra Prasad Rout</span>
   <span><a href="https://github.com/rudraprasadrout" target="_blank" rel="noopener">github.com/rudraprasadrout</a></span>
 </footer>
+<script>
+const CASES = {
+  heartsense: {
+    title: 'HeartSense AI', meta: '92.59% Accuracy · 91.34% ROC-AUC', img: 'projects/heartsense.png',
+    problem: 'Early cardiovascular risk screening requires evaluating multiple clinical biomarkers quickly while keeping model confidence transparent.',
+    solution: 'Trained a Logistic Regression classifier across 13 clinical parameters (92.59% accuracy, 91.34% ROC-AUC) and served real-time predictions via Flask API & TailwindCSS.',
+    stack: ['Python', 'scikit-learn', 'Logistic Regression', 'Flask', 'TailwindCSS'],
+    gh: 'https://github.com/rudraprasadrout/HeartDiseasePredictor'
+  },
+  swachhlens: {
+    title: 'SwachhLens', meta: 'Top 8 / 3,700+ Teams · TechNova 3.0', img: 'certs/technova-team.jpg',
+    problem: 'Civic waste reports frequently suffer from duplicate complaints, unblurred citizen faces or license plates, and language barriers.',
+    solution: 'Built a privacy-first civic vision triage workflow using Mistral Pixtral for waste classification, OpenCV YuNet/Haar for automatic face & plate blurring, 20m geolocation deduplication, and English, Odia & Hindi voice/text support.',
+    stack: ['Mistral Pixtral', 'OpenCV (YuNet / Haar)', 'Geolocation Dedup', 'Python', 'Multilingual Voice & UI'],
+    gh: 'https://github.com/rudraprasadrout/swatchha_lense_technova_3.0_UpworldDevs'
+  },
+  laptop: {
+    title: 'Laptop Predictor', meta: 'XGBoost Pipeline · Live on Render', img: 'projects/laptop-predictor.png',
+    problem: 'Used and retail laptop pricing depends on messy, heterogeneous hardware spec sheets (CPU, GPU, RAM, display, weight) that are hard to price consistently.',
+    solution: 'Engineered a scikit-learn ColumnTransformer preprocessing pipeline paired with Random Forest and XGBoost regressors, deployed live on Render via Streamlit.',
+    stack: ['Python', 'XGBoost', 'Random Forest', 'ColumnTransformer', 'Streamlit'],
+    gh: 'https://github.com/rudraprasadrout/laptop-price-predictor',
+    live: 'https://laptop-price-predictor-a58u.onrender.com'
+  },
+  pathner: {
+    title: 'PathNER', meta: 'SIH 2026 · Problem ID 26028', img: 'certs/sih-2026-demo.jpg',
+    problem: 'Logistics and freight operators across North East India face sudden road disruptions, terrain bottlenecks, and fragmented route visibility.',
+    solution: 'Built a smart logistics routing platform with Flask backend APIs that tracks road disruptions and recommends alternate multimodal freight paths.',
+    stack: ['Python', 'Flask', 'REST APIs', 'Multimodal Routing'],
+    gh: 'https://github.com/rudraprasadrout/NER_Smart_logistic_AI_Platform_UpWorld_Devs_SIH_2026'
+  },
+  olympics: {
+    title: 'Olympics Explorer', meta: '120 Years (1896–2016) · Live', img: 'projects/olympics.jpg',
+    problem: 'Exploring 120 years of historical Olympic athlete, country, and medal records requires flexible slicing across eras, sports, and regions.',
+    solution: 'Built a multi-filter analytical dashboard using Pandas aggregations and interactive Plotly visualizations deployed via Streamlit on Render.',
+    stack: ['Python', 'Pandas', 'Plotly', 'Streamlit'],
+    gh: 'https://github.com/rudraprasadrout/Olympics_analysis_web_app',
+    live: 'https://olympics-analysis-web-app-0v23.onrender.com/'
+  },
+  cricscore: {
+    title: 'CRICSCORE', meta: 'Live 1st-Innings Projection', img: 'projects/cricscore.jpg',
+    problem: 'Mid-innings cricket viewers and analysts need a live estimate of final 1st-innings totals as overs, wickets, and run rate shift every ball.',
+    solution: 'Trained a Linear Regression forecasting pipeline on historical venue and match delivery data, served through an interactive Streamlit interface.',
+    stack: ['Python', 'scikit-learn', 'Linear Regression', 'Streamlit'],
+    gh: 'https://github.com/rudraprasadrout/Cricket_score_predictor_CRICSCORE'
+  },
+  cityzen: {
+    title: 'CityZen', meta: 'SIH 2025 Top 50 · Civic Data Platform', img: 'projects/cityzen.jpg',
+    problem: 'Citizen civic complaints often get lost without structured categorization, priority routing, or spatial visibility for administrators.',
+    solution: 'Designed a multilingual citizen grievance reporting and analytics platform (SIH 2025 Top 50 university qualifier) turning complaints into actionable heatmaps and routed workflows.',
+    stack: ['Python', 'Data Analytics', 'Geospatial Heatmaps', 'Multilingual UI'],
+    gh: 'https://github.com/rudraprasadrout'
+  }
+};
+const csMod=document.getElementById('caseModal'),csT=document.getElementById('caseMTitle'),csB=document.getElementById('caseMBody'),csM=document.getElementById('caseMMeta'),csGh=document.getElementById('caseMGh'),csLv=document.getElementById('caseMLive'),csCl=document.getElementById('caseMClose');
+const closeCase=()=>{if(!csMod)return;csMod.classList.remove('open');setTimeout(()=>{csMod.hidden=true;csB.innerHTML=''},220)};
+const openCase=key=>{const d=CASES[key];if(!d||!csMod)return;csT.textContent=d.title;csM.textContent=d.meta;csGh.href=d.gh;csLv.style.display=d.live?'inline-flex':'none';if(d.live)csLv.href=d.live;csB.innerHTML=`<div class="case-grid"><div class="case-shot"><img src="${d.img}" alt="${d.title}"></div><div class="case-block"><h4>Problem</h4><p>${d.problem}</p></div><div class="case-block"><h4>Solution</h4><p>${d.solution}</p></div><div class="case-block"><h4>What We Used</h4><div class="case-stack">${d.stack.map(s=>`<span>${s}</span>`).join('')}</div></div></div>`;csMod.hidden=false;requestAnimationFrame(()=>csMod.classList.add('open'))};
+document.querySelectorAll('.case-btn').forEach(b=>b.addEventListener('click',()=>openCase(b.dataset.case)));
+document.querySelectorAll('.p-card .p-shot').forEach(s=>s.addEventListener('click',()=>{const b=s.closest('.p-card')?.querySelector('.case-btn');if(b)openCase(b.dataset.case)}));
+csCl?.addEventListener('click',closeCase);
+csMod?.addEventListener('click',e=>{if(e.target===csMod)closeCase()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&csMod?.classList.contains('open'))closeCase()});
+</script>
 </body>
 </html>
