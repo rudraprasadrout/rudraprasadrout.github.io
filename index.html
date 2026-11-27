@@ -937,6 +937,29 @@
       gap: 32px 26px
     }
 
+    .proj-car {
+      position: relative
+    }
+
+    .proj-track {
+      display: flex;
+      gap: 22px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 6px 2px 14px
+    }
+
+    .proj-track::-webkit-scrollbar {
+      display: none
+    }
+
+    .proj-track .p-card {
+      flex: 0 0 calc((100% - 44px)/3);
+      scroll-snap-align: start
+    }
+
     .p-card {
       display: flex;
       flex-direction: column;
@@ -1017,14 +1040,21 @@
       border-color: #bfc5e8
     }
 
-    .p-shot svg {
+    .p-shot svg,
+    .p-shot img {
       width: 100%;
       height: 100%;
       display: block;
       transition: transform .45s var(--ease)
     }
 
-    .p-card:hover .p-shot svg {
+    .p-shot img {
+      object-fit: cover;
+      object-position: center
+    }
+
+    .p-card:hover .p-shot svg,
+    .p-card:hover .p-shot img {
       transform: scale(1.025)
     }
 
@@ -1343,43 +1373,104 @@
       }
     }
 
+    .exp-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      margin: 0 auto 30px
+    }
+
+    .exp-tab-wrap {
+      display: flex;
+      justify-content: center
+    }
+
+    .exp-tab {
+      padding: 10px 24px;
+      border-radius: 10px;
+      border: 0;
+      background: transparent;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--soft);
+      cursor: pointer;
+      transition: background .2s, color .2s, box-shadow .2s
+    }
+
+    .exp-tab:hover {
+      color: var(--ink)
+    }
+
+    .exp-tab.on {
+      background: var(--ink);
+      color: #fff;
+      box-shadow: 0 8px 18px -10px rgba(28, 26, 107, .45)
+    }
+
+    .exp-panel[hidden] {
+      display: none
+    }
+
     .exp-cols {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 36px 32px
+      border-top: 1px solid var(--line)
     }
 
     .exp-col {
-      border-top: 1px solid var(--line);
-      padding-top: 20px
+      display: grid;
+      grid-template-columns: 205px 1fr auto;
+      gap: 16px 32px;
+      align-items: baseline;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+      transition: border-color .2s
+    }
+
+    .exp-col:hover {
+      border-bottom-color: #b8c4ec
     }
 
     .exp-yr {
-      display: block;
-      font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.26rem;
       font-weight: 700;
-      letter-spacing: -.025em;
-      line-height: 1.05;
-      color: var(--ink);
-      margin-bottom: 10px;
-      text-transform: uppercase
+      letter-spacing: -.02em;
+      color: var(--ink)
     }
 
     .exp-col h3 {
-      margin: 0 0 10px;
-      font-size: 1rem;
+      margin: 0 0 6px;
+      font-size: clamp(1.26rem, 1.9vw, 1.44rem);
       font-weight: 700;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      line-height: 1.35;
-      color: var(--acc)
+      letter-spacing: -.02em;
+      color: var(--ink)
+    }
+
+    .exp-org {
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--acc);
+      margin-bottom: 8px
     }
 
     .exp-col p {
       margin: 0;
-      font-size: .98rem;
-      line-height: 1.62;
-      color: #1f1e54
+      font-size: 1.05rem;
+      line-height: 1.66;
+      color: #2d2c63;
+      max-width: 62ch
+    }
+
+    .exp-kind {
+      font-family: "JetBrains Mono", monospace;
+      font-size: .92rem;
+      font-weight: 600;
+      color: var(--soft);
+      white-space: nowrap
     }
 
     .tl {
@@ -1443,117 +1534,64 @@
     }
 
     .edu-path {
-      position: relative;
+      border-top: 1px solid var(--line)
+    }
+
+    .edu-row {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
-      padding-top: 8px
+      grid-template-columns: 205px 1fr auto;
+      gap: 16px 32px;
+      align-items: baseline;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+      transition: border-color .2s
     }
 
-    .edu-path:before {
-      content: "";
-      position: absolute;
-      left: 16.5%;
-      right: 16.5%;
-      top: 27px;
-      height: 3px;
-      background: linear-gradient(90deg, rgba(39, 68, 214, .28), var(--acc));
-      border-radius: 99px;
-      z-index: 0
+    .edu-row:hover {
+      border-bottom-color: #b8c4ec
     }
 
-    .edu-step {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      z-index: 1
-    }
-
-    .edu-node {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--card);
-      border: 2.5px solid var(--acc);
-      color: var(--acc);
-      font-size: .9rem;
+    .edu-yr {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.26rem;
       font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
-      box-shadow: 0 0 0 6px var(--bg);
-      transition: transform .25s var(--ease), background .2s, color .2s
+      letter-spacing: -.02em;
+      color: var(--ink)
     }
 
-    .edu-step.now .edu-node,
-    .edu-step:hover .edu-node {
-      background: var(--acc);
-      color: #fff;
-      transform: scale(1.08);
-      box-shadow: 0 0 0 6px var(--bg), 0 0 0 11px rgba(39, 68, 214, .14)
+    .edu-row.now .edu-yr {
+      color: var(--acc)
     }
 
-    .edu-box {
-      width: 100%;
-      height: 100%;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 22px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      text-align: left;
-      transition: transform .25s var(--ease), border-color .2s, box-shadow .2s
-    }
-
-    .edu-step:hover .edu-box {
-      transform: translateY(-3px);
-      border-color: #b8c4ec;
-      box-shadow: 0 16px 32px -20px rgba(28, 26, 107, .22)
-    }
-
-    .edu-box h3 {
+    .edu-info h3 {
       margin: 0 0 6px;
-      font-size: 1.08rem;
+      font-size: clamp(1.26rem, 1.9vw, 1.44rem);
+      font-weight: 700;
+      letter-spacing: -.02em;
       color: var(--ink)
     }
 
     .edu-school {
-      font-size: .92rem;
+      font-size: 1.04rem;
       font-weight: 600;
       color: var(--acc);
       margin-bottom: 8px
     }
 
-    .edu-box p {
+    .edu-info p {
       margin: 0;
-      font-size: .97rem;
-      line-height: 1.58;
-      color: #1f1e54
+      font-size: 1.05rem;
+      line-height: 1.66;
+      color: #2d2c63;
+      max-width: 62ch
     }
 
-    .edu-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line)
-    }
-
-    .edu-score {
-      font-size: .86rem;
+    .edu-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: .96rem;
       font-weight: 700;
       color: var(--ink);
-      background: #eef2ff;
-      border: 1px solid #cdd8fc;
-      padding: 3px 10px;
-      border-radius: 99px
+      white-space: nowrap
     }
 
     .edu-grid {
@@ -1623,10 +1661,16 @@
       background: #eef2ff
     }
 
-    .cert-img svg {
+    .cert-img svg,
+    .cert-img img {
       width: 100%;
       height: 100%;
       display: block
+    }
+
+    .cert-img img {
+      object-fit: cover;
+      object-position: center top
     }
 
     .cert-card h3 {
@@ -1709,6 +1753,235 @@
       gap: 16px
     }
 
+    .cert-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(16, 14, 68, .58);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .22s var(--ease)
+    }
+
+    .cert-modal.open {
+      opacity: 1;
+      pointer-events: auto
+    }
+
+    .cert-dialog {
+      width: min(100%, 860px);
+      max-height: 90svh;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 28px 64px -20px rgba(16, 14, 68, .42);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(10px) scale(.98);
+      transition: transform .24s var(--ease)
+    }
+
+    .cert-modal.open .cert-dialog {
+      transform: translateY(0) scale(1)
+    }
+
+    .cert-m-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .cert-m-head h3 {
+      margin: 0;
+      font-size: 1.06rem;
+      color: var(--ink)
+    }
+
+    .cert-m-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 20px;
+      background: var(--card);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .cert-m-tabs[hidden] {
+      display: none
+    }
+
+    .cert-m-tab {
+      padding: 6px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, border-color .2s, color .2s
+    }
+
+    .cert-m-tab:hover {
+      border-color: var(--acc);
+      color: var(--acc)
+    }
+
+    .cert-m-tab.on {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff
+    }
+
+    .case-grid {
+      display: grid;
+      gap: 14px;
+      width: 100%
+    }
+
+    .case-shot {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #fff
+    }
+
+    .case-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
+
+    .case-block {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px
+    }
+
+    .case-block h4 {
+      margin: 0 0 6px;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--acc)
+    }
+
+    .case-block p {
+      margin: 0;
+      font-size: .96rem;
+      line-height: 1.6;
+      color: #1f1e54
+    }
+
+    .case-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px
+    }
+
+    .case-stack span {
+      font-size: .84rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink)
+    }
+
+    .p-shot {
+      cursor: pointer
+    }
+
+    .cert-m-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s, border-color .2s
+    }
+
+    .cert-m-close:hover {
+      background: #eef2ff;
+      border-color: var(--acc);
+      color: var(--acc)
+    }
+
+    .cert-m-body {
+      padding: 18px 20px;
+      background: var(--bg);
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px
+    }
+
+    .cert-m-body img,
+    .cert-m-body svg {
+      width: 100%;
+      max-height: 62svh;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      display: block
+    }
+
+    .cert-m-body iframe {
+      width: 100%;
+      height: 64svh;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff
+    }
+
+    .cert-m-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      background: var(--card)
+    }
+
+    .cert-m-note {
+      font-size: .86rem;
+      color: var(--soft)
+    }
+
+    .cert-m-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
     .edu-step,
     .edu-grid .item,
     .cert-grid .item {
@@ -1745,55 +2018,74 @@
 
     .contact {
       display: grid;
-      grid-template-columns: .88fr 1.22fr;
-      gap: clamp(28px, 4vw, 48px);
-      align-items: center;
+      grid-template-columns: .85fr 1.15fr;
+      gap: clamp(28px, 4.5vw, 56px);
+      align-items: start;
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: clamp(26px, 4vw, 46px);
-      box-shadow: 0 16px 38px -22px rgba(28, 26, 107, .16)
+      border-radius: 20px;
+      padding: clamp(28px, 4vw, 48px);
+      box-shadow: 0 16px 38px -24px rgba(28, 26, 107, .14)
+    }
+
+    .c-left {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-top: 4px
+    }
+
+    .c-left h3 {
+      margin: 0;
+      font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+      line-height: 1.12;
+      letter-spacing: -.03em;
+      color: var(--ink)
     }
 
     .c-left p {
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       line-height: 1.65;
-      color: #1f1e54;
-      max-width: 30ch;
-      margin: 0 0 18px
+      color: #2d2c63;
+      max-width: 34ch;
+      margin: 0
     }
 
-    .c-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 10px 20px;
-      border-radius: 10px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      font-size: .98rem;
-      font-weight: 600;
+    .c-mail {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--acc);
+      border-bottom: 2px solid rgba(39, 68, 214, .28);
+      padding-bottom: 3px;
+      transition: border-color .2s, color .2s
+    }
+
+    .c-mail:hover {
       color: var(--ink);
-      margin-bottom: 16px;
-      transition: transform .2s var(--ease), border-color .2s, background .2s, box-shadow .2s
+      border-bottom-color: var(--ink)
     }
 
-    .c-pill:hover {
-      transform: translateY(-2px);
-      border-color: var(--acc);
-      background: #eef2ff;
-      box-shadow: 0 10px 22px -14px rgba(39, 68, 214, .28)
+    .c-meta-txt {
+      font-size: .92rem;
+      color: var(--soft);
+      line-height: 1.6
     }
 
     .c-icons {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 0
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--line)
     }
 
     .c-ico {
-      width: 44px;
-      height: 44px;
+      width: 52px;
+      height: 52px;
       border-radius: 12px;
       background: var(--bg);
       border: 1px solid var(--line);
@@ -1801,29 +2093,30 @@
       align-items: center;
       justify-content: center;
       color: var(--ink);
-      transition: transform .2s var(--ease), background .2s, border-color .2s, color .2s
+      transition: transform .2s var(--ease), color .2s, border-color .2s, background .2s
     }
 
     .c-ico:hover {
-      transform: translateY(-2px);
-      background: #eef2ff;
+      color: var(--acc);
       border-color: var(--acc);
-      color: var(--acc)
+      background: #eef2ff;
+      transform: translateY(-2px)
     }
 
     .c-ico svg {
-      width: 19px;
-      height: 19px
+      width: 26px;
+      height: 26px;
+      display: block
     }
 
     form {
       background: var(--bg);
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 28px;
+      border-radius: 14px;
+      padding: 26px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 15px
+      gap: 14px
     }
 
     label {
@@ -2065,9 +2358,10 @@
         gap: 28px
       }
 
-      .exp-cols {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 28px 24px
+      .exp-col {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 20px 0
       }
 
       .sec-aside p {
@@ -2095,44 +2389,19 @@
         grid-template-columns: repeat(2, minmax(0, 1fr))
       }
 
+      .proj-track .p-card,
       .cert-card {
-        flex: 0 0 calc((100% - 20px)/2)
+        flex: 0 0 calc((100% - 22px)/2)
       }
 
       .edu-grid {
         grid-template-columns: 1fr
       }
 
-      .edu-path {
+      .edu-row {
         grid-template-columns: 1fr;
-        gap: 18px;
-        padding-left: 32px
-      }
-
-      .edu-path:before {
-        left: 19px;
-        right: auto;
-        top: 24px;
-        bottom: 24px;
-        width: 3px;
-        height: auto;
-        background: linear-gradient(180deg, rgba(39, 68, 214, .28), var(--acc))
-      }
-
-      .edu-step {
-        flex-direction: row;
-        align-items: flex-start;
-        text-align: left
-      }
-
-      .edu-node {
-        position: absolute;
-        left: -32px;
-        top: 18px;
-        width: 34px;
-        height: 34px;
-        font-size: .82rem;
-        margin-bottom: 0
+        gap: 6px;
+        padding: 20px 0
       }
 
       .about-wrap {
@@ -2372,6 +2641,7 @@
         grid-template-columns: repeat(auto-fill, minmax(84px, 1fr))
       }
 
+      .proj-track .p-card,
       .cert-card {
         flex: 0 0 86%
       }
@@ -2496,6 +2766,7 @@
         gap: 10px
       }
 
+      .proj-track .p-card,
       .cert-card {
         flex: 0 0 92%
       }
@@ -2531,8 +2802,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#education">Education</a></li>
+        <li><a href="#experience">Experience &amp; Education</a></li>
         <li><a href="#certifications">Certifications</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -2755,134 +3025,154 @@
           <p>Top 3 ML, computer vision, and Python web apps.</p>
         </div>
 
-        <div class="proj-grid">
-          <article class="p-card">
-            <div class="p-head">
-              <span class="p-num">01</span>
-              <div class="p-meta">
-                <h3>HeartSense AI</h3>
-                <span>92.59% Accuracy · 91.34% ROC-AUC</span>
+        <div class="proj-car">
+          <div class="proj-track" id="projTrack" tabindex="0" aria-label="Featured projects carousel">
+            <article class="p-card">
+              <div class="p-head">
+                <span class="p-num">01</span>
+                <div class="p-meta">
+                  <h3>PathNER</h3>
+                  <span>SIH 2026 · Problem ID 26028</span>
+                </div>
               </div>
-            </div>
-            <div class="p-shot" aria-hidden="true">
-              <svg viewBox="0 0 320 280" fill="none">
-                <rect width="320" height="280" fill="#e8ecf6" />
-                <g transform="translate(34,26) rotate(-2)">
-                  <rect width="252" height="236" rx="12" fill="#13162d" />
-                  <circle cx="22" cy="18" r="3" fill="#5c7cfa" /><text x="32" y="21" fill="#aab4e8" font-size="9"
-                    font-family="sans-serif" font-weight="700">HEARTSENSE AI</text>
-                  <rect x="18" y="36" width="128" height="72" rx="8" fill="#1d2244" />
-                  <text x="28" y="54" fill="#8d99d4" font-size="8" font-family="sans-serif">ROC-AUC SCORE</text>
-                  <text x="28" y="82" fill="#ffffff" font-size="22" font-family="sans-serif"
-                    font-weight="700">91.34%</text>
-                  <text x="28" y="98" fill="#6ee7b7" font-size="8.5" font-family="sans-serif">92.59% Accuracy</text>
-                  <circle cx="196" cy="72" r="28" stroke="#2d3464" stroke-width="8" />
-                  <circle cx="196" cy="72" r="28" stroke="#5c7cfa" stroke-width="8" stroke-dasharray="146 30"
-                    stroke-linecap="round" />
-                  <rect x="18" y="122" width="216" height="94" rx="8" fill="#1d2244" />
-                  <path d="M30 198 L66 184 L98 188 L134 156 L170 162 L218 138" stroke="#5c7cfa" stroke-width="3"
-                    stroke-linecap="round" />
-                  <rect x="30" y="134" width="68" height="14" rx="4" fill="#2744d6" /><text x="38" y="144" fill="#fff"
-                    font-size="7.5" font-family="sans-serif">13 Biomarkers</text>
-                </g>
-              </svg>
-            </div>
-            <p class="p-desc">Early cardiovascular risk screening from 13 clinical biomarkers with Logistic Regression,
-              served via Flask API &amp; TailwindCSS.</p>
-            <div class="tags"><span>Python</span><span>scikit-learn</span><span>Flask</span></div>
-            <div class="actions">
-              <a class="btn" href="https://github.com/rudraprasadrout/HeartDiseasePredictor" target="_blank"
-                rel="noopener">GitHub</a>
-            </div>
-          </article>
+              <div class="p-shot">
+                <img src="certs/sih-2026-demo.jpg" alt="PathNER SIH 2026 hackathon team demo" loading="lazy">
+              </div>
+              <p class="p-desc">Tracking road disruptions and freight bottlenecks across North East India with Flask
+                backend APIs and multimodal routing workflows.</p>
+              <div class="tags"><span>Python</span><span>Flask</span><span>Routing</span></div>
+              <div class="actions">
+                <button class="btn primary case-btn" type="button" data-case="pathner">Case Study</button>
+                <a class="btn" href="#top">Live Demo</a>
+                <a class="btn"
+                  href="https://github.com/rudraprasadrout/NER_Smart_logistic_AI_Platform_UpWorld_Devs_SIH_2026"
+                  target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </article>
 
-          <article class="p-card">
-            <div class="p-head">
-              <span class="p-num">02</span>
-              <div class="p-meta">
-                <h3>SwachhLens</h3>
-                <span>Top 8 / 3,700+ Teams · TechNova 3.0</span>
+            <article class="p-card">
+              <div class="p-head">
+                <span class="p-num">02</span>
+                <div class="p-meta">
+                  <h3>SwachhLens</h3>
+                  <span>Top 8 / 3,700+ Teams · TechNova 3.0</span>
+                </div>
               </div>
-            </div>
-            <div class="p-shot" aria-hidden="true">
-              <svg viewBox="0 0 320 280" fill="none">
-                <rect width="320" height="280" fill="#e8ecf6" />
-                <rect x="32" y="34" width="256" height="224" rx="10" fill="#ffffff" stroke="#cfd6eb" />
-                <rect x="32" y="34" width="256" height="26" rx="10" fill="#f4f6fc" />
-                <circle cx="48" cy="47" r="3" fill="#2744d6" /><text x="58" y="50" fill="#1c1a6b" font-size="8.5"
-                  font-family="sans-serif" font-weight="700">BMC CIVIC VISION</text>
-                <text x="48" y="88" fill="#1c1a6b" font-size="16" font-family="sans-serif"
-                  font-weight="700">Privacy-first</text>
-                <text x="48" y="108" fill="#2744d6" font-size="16" font-family="sans-serif" font-weight="700">waste
-                  triage.</text>
-                <rect x="48" y="122" width="112" height="58" rx="7" fill="#13162d" />
-                <rect x="64" y="134" width="34" height="26" rx="4" stroke="#5c7cfa" stroke-width="1.5"
-                  stroke-dasharray="3 2" />
-                <text x="106" y="152" fill="#fff" font-size="8" font-family="sans-serif">YuNet Blur</text>
-                <rect x="170" y="122" width="102" height="58" rx="7" fill="#eef2ff" />
-                <text x="180" y="142" fill="#1c1a6b" font-size="8.5" font-family="sans-serif" font-weight="700">Pixtral
-                  AI</text>
-                <text x="180" y="158" fill="#4b4a86" font-size="8" font-family="sans-serif">20m Geo Dedup</text>
-                <rect x="48" y="194" width="64" height="20" rx="5" fill="#2744d6" /><text x="62" y="207" fill="#fff"
-                  font-size="8" font-family="sans-serif">English</text>
-                <rect x="118" y="194" width="54" height="20" rx="5" fill="#e8ecf6" /><text x="134" y="207"
-                  fill="#1c1a6b" font-size="8" font-family="sans-serif">Odia</text>
-                <rect x="178" y="194" width="54" height="20" rx="5" fill="#e8ecf6" /><text x="193" y="207"
-                  fill="#1c1a6b" font-size="8" font-family="sans-serif">Hindi</text>
-              </svg>
-            </div>
-            <p class="p-desc">Civic waste reporting with Mistral Pixtral classification, OpenCV YuNet/Haar face &amp;
-              license plate blurring, 20m geolocation deduplication, regional voice transcription &amp; summarization,
-              and English, Odia &amp; Hindi support.</p>
-            <div class="tags"><span>Pixtral AI</span><span>OpenCV</span><span>Multilingual</span></div>
-            <div class="actions">
-              <a class="btn" href="https://github.com/rudraprasadrout/swatchha_lense_technova_3.0_UpworldDevs"
-                target="_blank" rel="noopener">GitHub</a>
-            </div>
-          </article>
+              <div class="p-shot">
+                <img src="certs/technova-team.jpg" alt="SwachhLens team at ESSPL TechNova 3.0" loading="lazy">
+              </div>
+              <p class="p-desc">Civic waste reporting with Mistral Pixtral classification, OpenCV YuNet/Haar face &amp;
+                license plate blurring, 20m geolocation deduplication, regional voice transcription &amp; summarization,
+                and English, Odia &amp; Hindi support.</p>
+              <div class="tags"><span>Pixtral AI</span><span>OpenCV</span><span>Multilingual</span></div>
+              <div class="actions">
+                <button class="btn primary case-btn" type="button" data-case="swachhlens">Case Study</button>
+                <a class="btn" href="#top">Live Demo</a>
+                <a class="btn" href="https://github.com/rudraprasadrout/swatchha_lense_technova_3.0_UpworldDevs"
+                  target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </article>
 
-          <article class="p-card">
-            <div class="p-head">
-              <span class="p-num">03</span>
-              <div class="p-meta">
-                <h3>Laptop Predictor</h3>
-                <span>XGBoost Pipeline · Live on Render</span>
+            <article class="p-card">
+              <div class="p-head">
+                <span class="p-num">03</span>
+                <div class="p-meta">
+                  <h3>CRICSCORE</h3>
+                  <span>Live 1st-Innings Projection</span>
+                </div>
               </div>
-            </div>
-            <div class="p-shot" aria-hidden="true">
-              <svg viewBox="0 0 320 280" fill="none">
-                <rect width="320" height="280" fill="#e8ecf6" />
-                <g transform="translate(64,22) rotate(4)">
-                  <rect width="192" height="244" rx="22" fill="#13162d" stroke="#2d3464" stroke-width="3" />
-                  <rect x="68" y="10" width="56" height="8" rx="4" fill="#232852" />
-                  <text x="20" y="46" fill="#aab4e8" font-size="8.5" font-family="sans-serif">ESTIMATED VALUE</text>
-                  <text x="20" y="76" fill="#ffffff" font-size="22" font-family="sans-serif"
-                    font-weight="700">₹68,450</text>
-                  <rect x="20" y="92" width="152" height="34" rx="8" fill="#1d2244" />
-                  <text x="30" y="113" fill="#8d99d4" font-size="8.5" font-family="sans-serif">16GB RAM · RTX 4050 ·
-                    512GB</text>
-                  <rect x="20" y="136" width="152" height="84" rx="8" fill="#1d2244" />
-                  <rect x="34" y="182" width="18" height="26" rx="3" fill="#3a4db8" />
-                  <rect x="62" y="168" width="18" height="40" rx="3" fill="#4f67e8" />
-                  <rect x="90" y="152" width="18" height="56" rx="3" fill="#5c7cfa" />
-                  <rect x="118" y="162" width="18" height="46" rx="3" fill="#4f67e8" />
-                  <rect x="146" y="146" width="18" height="62" rx="3" fill="#829aff" />
-                </g>
-              </svg>
-            </div>
-            <p class="p-desc">Predicting used laptop prices from messy spec sheets using scikit-learn
-              ColumnTransformers, Random Forest, and XGBoost in Streamlit.</p>
-            <div class="tags"><span>XGBoost</span><span>scikit-learn</span><span>Streamlit</span></div>
-            <div class="actions">
-              <a class="btn primary" href="https://laptop-price-predictor-a58u.onrender.com" target="_blank"
-                rel="noopener">Live Demo</a>
-              <a class="btn" href="https://github.com/rudraprasadrout/laptop-price-predictor" target="_blank"
-                rel="noopener">GitHub</a>
-            </div>
-          </article>
+              <div class="p-shot">
+                <img src="projects/cricscore.jpg" alt="CRICSCORE — AI-Powered Score Forecasting app" loading="lazy">
+              </div>
+              <p class="p-desc">Projecting final 1st-innings IPL totals mid-match as overs and wickets evolve using
+                Linear Regression on historical venue data.</p>
+              <div class="tags"><span>Python</span><span>scikit-learn</span><span>Streamlit</span></div>
+              <div class="actions">
+                <button class="btn primary case-btn" type="button" data-case="cricscore">Case Study</button>
+                <a class="btn" href="#top">Live Demo</a>
+                <a class="btn" href="https://github.com/rudraprasadrout/Cricket_score_predictor_CRICSCORE"
+                  target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </article>
+
+            <article class="p-card">
+              <div class="p-head">
+                <span class="p-num">04</span>
+                <div class="p-meta">
+                  <h3>HeartSense AI</h3>
+                  <span>92.59% Accuracy · 91.34% ROC-AUC</span>
+                </div>
+              </div>
+              <div class="p-shot">
+                <img src="projects/heartsense.png" alt="HeartSense AI cardiovascular risk prediction interface"
+                  loading="lazy">
+              </div>
+              <p class="p-desc">Early cardiovascular risk screening from 13 clinical biomarkers with Logistic Regression,
+                served via Flask API &amp; TailwindCSS.</p>
+              <div class="tags"><span>Python</span><span>scikit-learn</span><span>Flask</span></div>
+              <div class="actions">
+                <button class="btn primary case-btn" type="button" data-case="heartsense">Case Study</button>
+                <a class="btn" href="#top">Live Demo</a>
+                <a class="btn" href="https://github.com/rudraprasadrout/HeartDiseasePredictor" target="_blank"
+                  rel="noopener">GitHub</a>
+              </div>
+            </article>
+
+            <article class="p-card">
+              <div class="p-head">
+                <span class="p-num">05</span>
+                <div class="p-meta">
+                  <h3>CityZen</h3>
+                  <span>SIH 2025 Top 50 · Civic Data Platform</span>
+                </div>
+              </div>
+              <div class="p-shot">
+                <img src="projects/cityzen.jpg" alt="CityZen — Turning Complaints into Data, and Data into Solutions"
+                  loading="lazy">
+              </div>
+              <p class="p-desc">Multilingual citizen grievance reporting &amp; analytics platform built for SIH 2025
+                (Team Leader &amp; Data Architect), turning civic complaints into actionable heatmaps and workflows.</p>
+              <div class="tags"><span>Python</span><span>Analytics</span><span>SIH 2025</span></div>
+              <div class="actions">
+                <button class="btn primary case-btn" type="button" data-case="cityzen">Case Study</button>
+                <a class="btn" href="#top">Live Demo</a>
+                <a class="btn" href="https://github.com/rudraprasadrout" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </article>
+
+            <article class="p-card">
+              <div class="p-head">
+                <span class="p-num">06</span>
+                <div class="p-meta">
+                  <h3>Laptop Predictor</h3>
+                  <span>XGBoost Pipeline · Live on Render</span>
+                </div>
+              </div>
+              <div class="p-shot">
+                <img src="projects/laptop-predictor.png" alt="Laptop Predictor Streamlit price estimation interface"
+                  style="object-position:center top" loading="lazy">
+              </div>
+              <p class="p-desc">Predicting used laptop prices from messy spec sheets using scikit-learn
+                ColumnTransformers, Random Forest, and XGBoost in Streamlit.</p>
+              <div class="tags"><span>XGBoost</span><span>scikit-learn</span><span>Streamlit</span></div>
+              <div class="actions">
+                <button class="btn primary case-btn" type="button" data-case="laptop">Case Study</button>
+                <a class="btn" href="https://laptop-price-predictor-a58u.onrender.com" target="_blank"
+                  rel="noopener">Live Demo</a>
+                <a class="btn" href="https://github.com/rudraprasadrout/laptop-price-predictor" target="_blank"
+                  rel="noopener">GitHub</a>
+              </div>
+            </article>
+          </div>
+          <div class="cert-ctrl">
+            <button class="c-btn" id="pPrev" type="button" aria-label="Previous projects">←</button>
+            <button class="c-btn" id="pNext" type="button" aria-label="Next projects">→</button>
+          </div>
         </div>
-        <div class="proj-more"><a class="proj-all" href="projects.html">View All 6 Projects <span
-              aria-hidden="true">→</span></a></div>
+        <div class="proj-more" style="gap:12px;flex-wrap:wrap">
+          <a class="proj-all" href="projects.html">View All 7 Projects <span aria-hidden="true">→</span></a>
+          <a class="proj-all" href="https://github.com/rudraprasadrout?tab=stars" target="_blank" rel="noopener">More Projects on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
 
@@ -3076,98 +3366,103 @@
 
     <section id="experience">
       <div class="sec-top">
-        <h2>Working Experience</h2>
-        <p>National hackathon finals, technical leadership, and applied ML internships.</p>
+        <h2>Experience &amp; Education</h2>
+        <p>Internships, national hackathon finals, and academic foundation.</p>
       </div>
 
-      <div class="exp-cols">
-        <article class="exp-col">
-          <span class="exp-yr">Sep 2026</span>
-          <h3>Top 8 Finalist — SwachhLens<br>ESSPL TechNova 3.0</h3>
-          <p>Top 8 of 3,700+ teams (UpWorld Devs). Built Mistral Pixtral classification, OpenCV YuNet/Haar face &amp;
-            license plate blurring, 20m geolocation deduplication, voice transcription/summarization, and English, Odia
-            &amp; Hindi support.</p>
-        </article>
-
-        <article class="exp-col">
-          <span class="exp-yr">Sep 2026</span>
-          <h3>Team Leader &amp; Backend<br>PathNER · SIH 2026</h3>
-          <p>Led technical execution and backend architecture, building Flask APIs and multimodal logistics routing
-            workflows for North East India freight bottlenecks.</p>
-        </article>
-
-        <article class="exp-col">
-          <span class="exp-yr">2026</span>
-          <h3>Data Science Intern<br>India Space Academy</h3>
-          <p>Wrote automated Python pipelines to process geospatial datasets and extract spatial patterns during a live
-            project phase.</p>
-        </article>
-
-        <article class="exp-col">
-          <span class="exp-yr">May 2026</span>
-          <h3>Data Science Intern<br>CodSoft</h3>
-          <p>Turned exploratory ML notebooks into deployed Streamlit web apps across multiple prediction tasks.</p>
-        </article>
-
-        <article class="exp-col">
-          <span class="exp-yr">2025–2026</span>
-          <h3>Team Leader &amp; Data Architect<br>CityZen · SIH 2025 Top 50</h3>
-          <p>Qualified among the top 50 university teams for SIH 2025—designed backend routing and crowdsourced civic
-            reporting schemas.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="education">
-      <div class="sec-shell">
-        <div class="sec-top">
-          <h2>Education</h2>
-          <p>Academic foundation in Computer Science and Data Science.</p>
+      <div class="exp-tab-wrap">
+        <div class="exp-tabs" role="tablist" aria-label="Experience and Education">
+          <button class="exp-tab on" id="tabExp" type="button" role="tab" aria-selected="true"
+            aria-controls="panelExp">Experience</button>
+          <button class="exp-tab" id="tabEdu" type="button" role="tab" aria-selected="false"
+            aria-controls="panelEdu">Education</button>
         </div>
-        <div class="edu-path">
-          <article class="edu-step">
-            <span class="edu-node">01</span>
-            <div class="edu-box">
-              <div>
-                <h3>Matriculation</h3>
-                <div class="edu-school">Gurukul Public School, Odisha</div>
-                <p>Secondary schooling foundation in mathematics and science.</p>
-              </div>
-              <div class="edu-foot">
-                <span class="date">2020 – 2022</span>
-                <span class="edu-score">Distinction</span>
-              </div>
+      </div>
+
+      <div class="exp-panel" id="panelExp" role="tabpanel" aria-labelledby="tabExp">
+        <div class="exp-cols">
+          <article class="exp-col">
+            <span class="exp-yr">Sep 2026</span>
+            <div>
+              <h3>Top 8 Finalist — SwachhLens</h3>
+              <div class="exp-org">ESSPL TechNova 3.0 · Team UpWorld Devs</div>
+              <p>Top 8 of 3,700+ teams. Built Mistral Pixtral waste classification, OpenCV YuNet/Haar face &amp; license plate blurring, 20m geolocation deduplication, and English, Odia &amp; Hindi support.</p>
             </div>
+            <span class="exp-kind">Hackathon</span>
           </article>
 
-          <article class="edu-step">
-            <span class="edu-node">02</span>
-            <div class="edu-box">
-              <div>
-                <h3>Higher Secondary Education</h3>
-                <div class="edu-school">Gurukul Public School, Odisha</div>
-                <p>Science stream in mathematics, physics, chemistry, and computer science.</p>
-              </div>
-              <div class="edu-foot">
-                <span class="date">2022 – 2024</span>
-                <span class="edu-score">Science Stream</span>
-              </div>
+          <article class="exp-col">
+            <span class="exp-yr">Sep 2026</span>
+            <div>
+              <h3>Team Leader &amp; Backend — PathNER</h3>
+              <div class="exp-org">Smart India Hackathon 2026</div>
+              <p>Led technical execution and backend architecture, building Flask APIs and multimodal logistics routing workflows for North East India freight bottlenecks.</p>
             </div>
+            <span class="exp-kind">Hackathon</span>
           </article>
 
-          <article class="edu-step now">
-            <span class="edu-node">03</span>
-            <div class="edu-box">
-              <div>
-                <h3>B.Tech CSE (Data Science)</h3>
-                <div class="edu-school">DRIEMS University, Cuttack</div>
-                <p>Machine learning, deep learning, SQL, data structures, and software engineering.</p>
-              </div>
-              <div class="edu-foot">
-                <span class="date">2024 – 2028</span>
-                <span class="edu-score">Pursuing</span>
-              </div>
+          <article class="exp-col">
+            <span class="exp-yr">May – Jul 2026</span>
+            <div>
+              <h3>Remote Sensing &amp; GIS Intern</h3>
+              <div class="exp-org">India Space Academy</div>
+              <p>Built Python spatial workflows for groundwater potential zonation and AI-assisted crop type mapping using multi-season satellite data.</p>
             </div>
+            <span class="exp-kind">Internship</span>
+          </article>
+
+          <article class="exp-col">
+            <span class="exp-yr">May – Jun 2026</span>
+            <div>
+              <h3>Data Science Intern</h3>
+              <div class="exp-org">CodSoft</div>
+              <p>Turned exploratory ML notebooks into deployed Streamlit web applications across multiple regression and classification tasks.</p>
+            </div>
+            <span class="exp-kind">Internship</span>
+          </article>
+
+          <article class="exp-col">
+            <span class="exp-yr">2025 – 2026</span>
+            <div>
+              <h3>Team Leader &amp; Data Architect — CityZen</h3>
+              <div class="exp-org">Smart India Hackathon 2025 · Top 50</div>
+              <p>Qualified among the top 50 university teams—designed backend routing and crowdsourced civic reporting schemas.</p>
+            </div>
+            <span class="exp-kind">Hackathon</span>
+          </article>
+        </div>
+      </div>
+
+      <div class="exp-panel" id="panelEdu" role="tabpanel" aria-labelledby="tabEdu" hidden>
+        <div class="edu-path" id="education">
+          <article class="edu-row now">
+            <span class="edu-yr">2024 – 2028</span>
+            <div class="edu-info">
+              <h3>B.Tech CSE (Data Science)</h3>
+              <div class="edu-school">DRIEMS University, Cuttack</div>
+              <p>Machine Learning · Deep Learning · SQL &amp; DBMS · Data Structures · Software Engineering</p>
+            </div>
+            <span class="edu-tag">9.5 CGPA</span>
+          </article>
+
+          <article class="edu-row">
+            <span class="edu-yr">2022 – 2024</span>
+            <div class="edu-info">
+              <h3>Higher Secondary Education</h3>
+              <div class="edu-school">Gurukul Public School, Odisha</div>
+              <p>Science Stream · Mathematics, Physics, Chemistry, and Computer Science.</p>
+            </div>
+            <span class="edu-tag">65.2%</span>
+          </article>
+
+          <article class="edu-row">
+            <span class="edu-yr">2020 – 2022</span>
+            <div class="edu-info">
+              <h3>Matriculation</h3>
+              <div class="edu-school">Gurukul Public School, Odisha</div>
+              <p>Secondary schooling foundation in mathematics and science.</p>
+            </div>
+            <span class="edu-tag">89.2%</span>
           </article>
         </div>
       </div>
@@ -3181,151 +3476,91 @@
         </div>
         <div class="cert-car">
           <div class="cert-track" id="certTrack" tabindex="0" aria-label="Courses and certifications carousel">
-            <article class="cert-card" tabindex="0">
-              <div class="cert-img" aria-hidden="true">
-                <svg viewBox="0 0 320 200" fill="none">
-                  <rect width="320" height="200" fill="#f4f7ff" />
-                  <rect x="12" y="12" width="296" height="176" rx="8" fill="#ffffff" stroke="#c8d4f8"
-                    stroke-width="2" />
-                  <rect x="24" y="24" width="68" height="16" rx="4" fill="#eef2ff" /><text x="32" y="35" fill="#2744d6"
-                    font-size="8" font-family="sans-serif" font-weight="700">CAMPUSX</text>
-                  <text x="24" y="66" fill="#4b4a86" font-size="8.5" font-family="sans-serif"
-                    font-weight="600">CERTIFICATE OF COMPLETION</text>
-                  <text x="24" y="92" fill="#1c1a6b" font-size="14" font-family="sans-serif" font-weight="700">100 Days
-                    of ML</text>
-                  <text x="24" y="114" fill="#2744d6" font-size="11" font-family="sans-serif" font-weight="600">Rudra
-                    Prasad Rout</text>
-                  <path d="M24 148h130" stroke="#d9e1f8" stroke-width="2" /><text x="24" y="164" fill="#4b4a86"
-                    font-size="8" font-family="sans-serif">Pipelines · Ensembles · ML</text>
-                  <circle cx="268" cy="144" r="20" fill="#2744d6" />
-                  <path d="M260 144l5 5 11-11" stroke="#fff" stroke-width="2.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
-              </div>
-              <h3>100 Days of Machine Learning — CampusX</h3>
-              <p>Feature engineering, supervised learning, ensemble methods, and scikit-learn pipelines.</p>
-              <div class="cert-foot">
-                <span class="date">Coursework</span>
-                <a class="cert-verify" href="https://www.linkedin.com/in/routrp07/" target="_blank"
-                  rel="noopener">Verify ↗</a>
-              </div>
-            </article>
-
-            <article class="cert-card" tabindex="0">
-              <div class="cert-img" aria-hidden="true">
-                <svg viewBox="0 0 320 200" fill="none">
-                  <rect width="320" height="200" fill="#f4f7ff" />
-                  <rect x="12" y="12" width="296" height="176" rx="8" fill="#13162d" stroke="#2d3464"
-                    stroke-width="2" />
-                  <rect x="24" y="24" width="118" height="16" rx="4" fill="#1e244d" /><text x="32" y="35" fill="#829aff"
-                    font-size="8" font-family="sans-serif" font-weight="700">INDIA SPACE ACADEMY</text>
-                  <text x="24" y="66" fill="#aab4e8" font-size="8.5" font-family="sans-serif" font-weight="600">TRAINING
-                    CERTIFICATE</text>
-                  <text x="24" y="92" fill="#ffffff" font-size="13.5" font-family="sans-serif" font-weight="700">Data
-                    Science &amp; Geospatial</text>
-                  <text x="24" y="114" fill="#6ee7b7" font-size="11" font-family="sans-serif" font-weight="600">Rudra
-                    Prasad Rout</text>
-                  <path d="M24 148h130" stroke="#2d3464" stroke-width="2" /><text x="24" y="164" fill="#aab4e8"
-                    font-size="8" font-family="sans-serif">Spatial Workflows · 2026</text>
-                  <circle cx="268" cy="144" r="20" fill="#5c7cfa" />
-                  <path d="M260 144l5 5 11-11" stroke="#fff" stroke-width="2.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
+            <article class="cert-card" tabindex="0"
+              data-cert-files='[{"src":"certs/isa-training-certificate.jpg","label":"Training Certificate","ready":true},{"src":"certs/isa-completion-letter.jpg","label":"Completion Letter","ready":true}]'
+              data-cert-name="India-Space-Academy-Geospatial">
+              <div class="cert-img">
+                <img src="certs/isa-training-certificate.jpg" alt="India Space Academy Remote Sensing & GIS Certificate" loading="lazy">
               </div>
               <h3>Data Science &amp; Geospatial Training</h3>
               <p>India Space Academy — Intensive training and live project phase on Python spatial workflows.</p>
               <div class="cert-foot">
-                <span class="date">2026</span>
+                <span class="date">2026 · 2 files</span>
                 <a class="cert-verify" href="https://www.linkedin.com/in/routrp07/" target="_blank"
                   rel="noopener">Verify ↗</a>
               </div>
             </article>
 
-            <article class="cert-card" tabindex="0">
-              <div class="cert-img" aria-hidden="true">
-                <svg viewBox="0 0 320 200" fill="none">
-                  <rect width="320" height="200" fill="#f4f7ff" />
-                  <rect x="12" y="12" width="296" height="176" rx="8" fill="#ffffff" stroke="#c8d4f8"
-                    stroke-width="2" />
-                  <rect x="24" y="24" width="66" height="16" rx="4" fill="#eef2ff" /><text x="33" y="35" fill="#2744d6"
-                    font-size="8" font-family="sans-serif" font-weight="700">CODSOFT</text>
-                  <text x="24" y="66" fill="#4b4a86" font-size="8.5" font-family="sans-serif"
-                    font-weight="600">INTERNSHIP CERTIFICATION</text>
-                  <text x="24" y="92" fill="#1c1a6b" font-size="14" font-family="sans-serif" font-weight="700">Data
-                    Science Intern</text>
-                  <text x="24" y="114" fill="#2744d6" font-size="11" font-family="sans-serif" font-weight="600">Rudra
-                    Prasad Rout</text>
-                  <path d="M24 148h130" stroke="#d9e1f8" stroke-width="2" /><text x="24" y="164" fill="#4b4a86"
-                    font-size="8" font-family="sans-serif">End-to-End ML Apps · May 2026</text>
-                  <circle cx="268" cy="144" r="20" fill="#2744d6" />
-                  <path d="M260 144l5 5 11-11" stroke="#fff" stroke-width="2.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
+            <article class="cert-card" tabindex="0"
+              data-cert-files='[{"src":"certs/codsoft-certificate.jpg","label":"Completion Certificate","ready":true},{"src":"certs/codsoft-offer-letter.jpg","label":"Offer Letter","ready":true}]'
+              data-cert-name="CodSoft-Data-Science-Internship">
+              <div class="cert-img">
+                <img src="certs/codsoft-certificate.jpg" alt="CodSoft Data Science Internship Certificate" loading="lazy">
               </div>
               <h3>Data Science Internship — CodSoft</h3>
               <p>Verified completion for building and deploying multiple end-to-end ML web applications.</p>
               <div class="cert-foot">
-                <span class="date">May 2026</span>
+                <span class="date">May 2026 · 2 files</span>
                 <a class="cert-verify" href="https://www.linkedin.com/in/routrp07/" target="_blank"
                   rel="noopener">Verify ↗</a>
               </div>
             </article>
 
-            <article class="cert-card" tabindex="0">
-              <div class="cert-img" aria-hidden="true">
-                <svg viewBox="0 0 320 200" fill="none">
-                  <rect width="320" height="200" fill="#f4f7ff" />
-                  <rect x="12" y="12" width="296" height="176" rx="8" fill="#13162d" stroke="#2d3464"
-                    stroke-width="2" />
-                  <rect x="24" y="24" width="102" height="16" rx="4" fill="#1e244d" /><text x="32" y="35" fill="#829aff"
-                    font-size="8" font-family="sans-serif" font-weight="700">ESSPL TECHNOVA</text>
-                  <text x="24" y="66" fill="#aab4e8" font-size="8.5" font-family="sans-serif" font-weight="600">GRAND
-                    MASTER FINALIST</text>
-                  <text x="24" y="92" fill="#ffffff" font-size="14" font-family="sans-serif" font-weight="700">Top 8 /
-                    3,700+ Teams</text>
-                  <text x="24" y="114" fill="#6ee7b7" font-size="11" font-family="sans-serif"
-                    font-weight="600">SwachhLens · UpWorld Devs</text>
-                  <path d="M24 148h130" stroke="#2d3464" stroke-width="2" /><text x="24" y="164" fill="#aab4e8"
-                    font-size="8" font-family="sans-serif">National Recognition · Sep 2026</text>
-                  <circle cx="268" cy="144" r="20" fill="#5c7cfa" />
-                  <path d="M260 144l5 5 11-11" stroke="#fff" stroke-width="2.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
+            <article class="cert-card" tabindex="0"
+              data-cert-files='[{"src":"certs/technova-certificate.jpg","label":"Certificate","ready":true},{"src":"certs/technova-team.jpg","label":"Team Photo","ready":true}]'
+              data-cert-name="ESSPL-TechNova-3.0-Top-8">
+              <div class="cert-img">
+                <img src="certs/technova-certificate.jpg" alt="ESSPL TechNova Season 3 Certificate" loading="lazy">
               </div>
               <h3>ESSPL TechNova 3.0 — Top 8 Finalist</h3>
               <p>Grand Master stage recognition out of 3,700+ competing teams with SwachhLens.</p>
               <div class="cert-foot">
-                <span class="date">Sep 2026</span>
+                <span class="date">Sep 2026 · 2 files</span>
                 <a class="cert-verify" href="https://www.linkedin.com/in/routrp07/" target="_blank"
                   rel="noopener">Verify ↗</a>
               </div>
             </article>
 
-            <article class="cert-card" tabindex="0">
-              <div class="cert-img" aria-hidden="true">
-                <svg viewBox="0 0 320 200" fill="none">
-                  <rect width="320" height="200" fill="#f4f7ff" />
-                  <rect x="12" y="12" width="296" height="176" rx="8" fill="#ffffff" stroke="#c8d4f8"
-                    stroke-width="2" />
-                  <rect x="24" y="24" width="68" height="16" rx="4" fill="#eef2ff" /><text x="33" y="35" fill="#2744d6"
-                    font-size="8" font-family="sans-serif" font-weight="700">SIH 2025</text>
-                  <text x="24" y="66" fill="#4b4a86" font-size="8.5" font-family="sans-serif"
-                    font-weight="600">UNIVERSITY QUALIFIER</text>
-                  <text x="24" y="92" fill="#1c1a6b" font-size="14" font-family="sans-serif" font-weight="700">Top 50
-                    Qualifier</text>
-                  <text x="24" y="114" fill="#2744d6" font-size="11" font-family="sans-serif" font-weight="600">CityZen
-                    · Team Leader</text>
-                  <path d="M24 148h130" stroke="#d9e1f8" stroke-width="2" /><text x="24" y="164" fill="#4b4a86"
-                    font-size="8" font-family="sans-serif">Smart India Hackathon · 2025</text>
-                  <circle cx="268" cy="144" r="20" fill="#2744d6" />
-                  <path d="M260 144l5 5 11-11" stroke="#fff" stroke-width="2.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
+            <article class="cert-card" tabindex="0"
+              data-cert-files='[{"src":"certs/sih-2025-certificate.jpg","label":"SIH 2025 Certificate","ready":true},{"src":"certs/sih-2025-pitch.jpg","label":"CityZen Pitch","ready":true},{"src":"certs/sih-2026-certificate.jpg","label":"SIH 2026 Certificate","ready":true},{"src":"certs/sih-2026-demo.jpg","label":"Team Demo","ready":true}]'
+              data-cert-name="SIH-Hackathon-Certificates">
+              <div class="cert-img">
+                <img src="certs/sih-2025-certificate.jpg" alt="Smart India Hackathon DRIEMS Certificate" loading="lazy">
               </div>
-              <h3>SIH 2025 — Top 50 Qualifier</h3>
-              <p>Qualified among the top 50 university teams as Team Leader &amp; Data Architect for CityZen.</p>
+              <h3>SIH 2025 &amp; 2026 — Hackathon</h3>
+              <p>Top 50 university qualifier as Team Leader &amp; Data Architect for CityZen, plus SIH 2026 Software track.</p>
               <div class="cert-foot">
-                <span class="date">2025</span>
+                <span class="date">2025–2026 · 4 files</span>
+                <a class="cert-verify" href="https://www.linkedin.com/in/routrp07/" target="_blank"
+                  rel="noopener">Verify ↗</a>
+              </div>
+            </article>
+
+            <article class="cert-card" tabindex="0"
+              data-cert-files='[{"src":"certs/cwh-data-science.jpg","label":"Data Science Course","ready":true},{"src":"certs/cwh-python-bootcamp.jpg","label":"Python Bootcamp","ready":true}]'
+              data-cert-name="CodeWithHarry-Data-Science-Python">
+              <div class="cert-img">
+                <img src="certs/cwh-data-science.jpg" alt="CodeWithHarry Ultimate Job Ready Data Science Course Certificate" loading="lazy">
+              </div>
+              <h3>Job Ready Data Science &amp; Python</h3>
+              <p>CodeWithHarry — Complete 2025 Python Bootcamp &amp; Ultimate Job Ready Data Science certification.</p>
+              <div class="cert-foot">
+                <span class="date">2025 · 2 files</span>
+                <a class="cert-verify" href="https://www.linkedin.com/in/routrp07/" target="_blank"
+                  rel="noopener">Verify ↗</a>
+              </div>
+            </article>
+
+            <article class="cert-card" tabindex="0"
+              data-cert-files='[{"src":"certs/mybharat-vbyld-2026.jpg","label":"VBYLD 2026 Certificate","ready":true}]'
+              data-cert-name="MYBharat-VBYLD-2026">
+              <div class="cert-img">
+                <img src="certs/mybharat-vbyld-2026.jpg" alt="MYBharat Viksit Bharat Young Leaders Dialogue 2026 Certificate" loading="lazy">
+              </div>
+              <h3>Viksit Bharat Young Leaders (VBYLD)</h3>
+              <p>Ministry of Youth Affairs &amp; Sports — Verified participation in MYBharat VBYLD 2026.</p>
+              <div class="cert-foot">
+                <span class="date">Oct 2025</span>
                 <a class="cert-verify" href="https://www.linkedin.com/in/routrp07/" target="_blank"
                   rel="noopener">Verify ↗</a>
               </div>
@@ -3346,29 +3581,19 @@
       </div>
       <div class="contact">
         <div class="c-left">
-          <p>Got a project, internship, or idea? Drop me a note.</p>
-          <a class="c-pill" href="mailto:routrp07@gmail.com">routrp07@gmail.com</a>
+          <h3>Get in touch.</h3>
+          <p>Available for Data Science, Machine Learning, and Python backend internships or project collaborations.</p>
+          <a class="c-mail" href="mailto:routrp07@gmail.com">routrp07@gmail.com</a>
+          <div class="c-meta-txt">Cuttack, Odisha, India · Remote &amp; On-site</div>
           <div class="c-icons">
-            <a class="c-ico" href="https://github.com/rudraprasadrout" target="_blank" rel="noopener"
-              aria-label="GitHub">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.5.1 2.7.7.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z" />
-              </svg>
+            <a class="c-ico" href="https://github.com/rudraprasadrout" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.5.1 2.7.7.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
             </a>
-            <a class="c-ico" href="https://www.linkedin.com/in/routrp07/" target="_blank" rel="noopener"
-              aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-              </svg>
+            <a class="c-ico" href="https://www.linkedin.com/in/routrp07/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
             </a>
-            <a class="c-ico" href="https://drive.google.com/file/d/1xK8Y80pHXnp9KTvDt8Uqn7DGZU3j-fpE/view?usp=sharing"
-              target="_blank" rel="noopener" aria-label="Resume">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" />
-              </svg>
+            <a class="c-ico" href="https://rudraprasadrout.github.io/" target="_blank" rel="noopener" aria-label="Portfolio" title="Portfolio">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg>
             </a>
           </div>
         </div>
@@ -3383,6 +3608,41 @@
       </div>
     </section>
   </main>
+
+  <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certMTitle" hidden>
+    <div class="cert-dialog">
+      <div class="cert-m-head">
+        <h3 id="certMTitle">Certificate Preview</h3>
+        <button class="cert-m-close" id="certMClose" type="button" aria-label="Close preview">&times;</button>
+      </div>
+      <div class="cert-m-tabs" id="certMTabs" hidden></div>
+      <div class="cert-m-body" id="certMBody"></div>
+      <div class="cert-m-foot">
+        <span class="cert-m-note" id="certMNote">Click Download to save a copy.</span>
+        <div class="cert-m-actions">
+          <a class="btn" id="certMOpen" href="#" target="_blank" rel="noopener">Open in New Tab ↗</a>
+          <a class="btn primary" id="certMDl" href="#" download>Download</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cert-modal" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseMTitle" hidden>
+    <div class="cert-dialog">
+      <div class="cert-m-head">
+        <h3 id="caseMTitle">Project Case Study</h3>
+        <button class="cert-m-close" id="caseMClose" type="button" aria-label="Close case study">&times;</button>
+      </div>
+      <div class="cert-m-body" id="caseMBody"></div>
+      <div class="cert-m-foot">
+        <span class="cert-m-note" id="caseMMeta"></span>
+        <div class="cert-m-actions">
+          <a class="btn" id="caseMLive" href="#" target="_blank" rel="noopener" style="display:none">Live Demo ↗</a>
+          <a class="btn primary" id="caseMGh" href="#" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <footer>
     <div class="f-in">
@@ -3470,27 +3730,133 @@
       els.forEach(el => { if (el.getBoundingClientRect().top > innerHeight * .85) sObs.observe(el) });
     }
     const ctTrk = document.getElementById('certTrack'), cP = document.getElementById('cPrev'), cN = document.getElementById('cNext');
+    const cMod = document.getElementById('certModal'), cMTitle = document.getElementById('certMTitle'), cMTabs = document.getElementById('certMTabs'), cMBody = document.getElementById('certMBody'), cMNote = document.getElementById('certMNote'), cMDl = document.getElementById('certMDl'), cMOpen = document.getElementById('certMOpen'), cMClose = document.getElementById('certMClose');
     if (ctTrk && cP && cN) {
       const cards = [...ctTrk.querySelectorAll('.cert-card')];
       const step = () => { const c = cards[0]; return c ? c.getBoundingClientRect().width + 20 : 340 };
       const go = d => { if (d > 0 && ctTrk.scrollLeft + ctTrk.clientWidth >= ctTrk.scrollWidth - 8) ctTrk.scrollTo({ left: 0, behavior: 'smooth' }); else ctTrk.scrollBy({ left: d * step(), behavior: 'smooth' }) };
-      let pinned = false;
-      const clearPin = () => { pinned = false; ctTrk.classList.remove('has-active'); cards.forEach(x => x.classList.remove('is-active')) };
-      const pick = card => {
-        if (card.classList.contains('is-active')) { clearPin(); return }
-        pinned = true;
-        ctTrk.classList.add('has-active');
-        cards.forEach(x => x.classList.toggle('is-active', x === card));
-        card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      let blobUrl = null;
+      const closeCert = () => {
+        if (!cMod) return;
+        cMod.classList.remove('open');
+        setTimeout(() => { cMod.hidden = true; cMBody.innerHTML = ''; if (cMTabs) { cMTabs.innerHTML = ''; cMTabs.hidden = true } if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null } }, 220);
+      };
+      const parseCertFiles = card => {
+        const raw = card.dataset.certFiles;
+        if (raw) {
+          try {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr) && arr.length) return arr.map((it, idx) => typeof it === 'string' ? { src: it, label: `File ${idx + 1}` } : { src: it.src, label: it.label || `File ${idx + 1}`, ready: !!it.ready });
+          } catch {}
+        }
+        return card.dataset.certFile ? [{ src: card.dataset.certFile, label: 'Certificate' }] : [];
+      };
+      const showFallback = (card, name, src) => {
+        const svg = card.querySelector('.cert-img svg');
+        cMBody.innerHTML = '';
+        if (!svg) return;
+        const clone = svg.cloneNode(true);
+        clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+        cMBody.appendChild(clone);
+        const xml = new XMLSerializer().serializeToString(clone);
+        const svgBlob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+        const tmpUrl = URL.createObjectURL(svgBlob);
+        const img = new Image();
+        img.onload = () => {
+          const cv = document.createElement('canvas');
+          cv.width = 1600; cv.height = 1000;
+          const ctx = cv.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, cv.width, cv.height);
+          ctx.drawImage(img, 0, 0, cv.width, cv.height);
+          URL.revokeObjectURL(tmpUrl);
+          cv.toBlob(b => {
+            if (!b) return;
+            if (blobUrl) URL.revokeObjectURL(blobUrl);
+            blobUrl = URL.createObjectURL(b);
+            cMDl.href = blobUrl;
+            cMDl.download = `${name}.png`;
+          }, 'image/png');
+        };
+        img.src = tmpUrl;
+        cMDl.textContent = 'Download PNG';
+        const verifyHref = card.querySelector('.cert-verify')?.href || '#';
+        cMOpen.href = verifyHref;
+        cMOpen.style.display = verifyHref !== '#' ? 'inline-flex' : 'none';
+        cMNote.textContent = 'Certificate preview — add your PDF/image to ' + (src || 'certs/') + ' anytime.';
+      };
+      const renderItem = async (card, item, name) => {
+        const src = item.src || '';
+        const isPdf = /\.pdf($|\?)/i.test(src);
+        cMBody.innerHTML = '';
+        if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null }
+        let exists = false;
+        if (src) {
+          if (location.protocol !== 'file:') {
+            try { const r = await fetch(src, { method: 'HEAD' }); exists = r.ok } catch {}
+          } else if (item.ready) {
+            exists = true;
+          }
+        }
+        if (exists || (item.ready && src)) {
+          if (isPdf) {
+            const f = document.createElement('iframe');
+            f.src = src; f.title = item.label || name;
+            cMBody.appendChild(f);
+          } else {
+            const im = document.createElement('img');
+            im.src = src; im.alt = item.label || name;
+            im.onerror = () => showFallback(card, name, src);
+            cMBody.appendChild(im);
+          }
+          cMDl.href = src;
+          cMDl.download = src.split('/').pop();
+          cMDl.textContent = isPdf ? 'Download PDF' : 'Download Image';
+          cMOpen.href = src;
+          cMOpen.style.display = 'inline-flex';
+          cMNote.textContent = 'Click Download to save this ' + (isPdf ? 'PDF' : 'image') + '.';
+        } else {
+          showFallback(card, name, src);
+        }
+      };
+      const openCert = async card => {
+        if (!cMod) return;
+        const title = card.querySelector('h3')?.textContent || 'Certificate';
+        const name = card.dataset.certName || 'certificate';
+        const items = parseCertFiles(card);
+        cMTitle.textContent = title;
+        if (cMTabs) {
+          cMTabs.innerHTML = '';
+          if (items.length > 1) {
+            cMTabs.hidden = false;
+            items.forEach((it, idx) => {
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'cert-m-tab' + (idx === 0 ? ' on' : '');
+              b.textContent = it.label;
+              b.onclick = () => {
+                cMTabs.querySelectorAll('.cert-m-tab').forEach(t => t.classList.toggle('on', t === b));
+                renderItem(card, it, name);
+              };
+              cMTabs.appendChild(b);
+            });
+          } else {
+            cMTabs.hidden = true;
+          }
+        }
+        await renderItem(card, items[0] || {}, name);
+        cMod.hidden = false;
+        requestAnimationFrame(() => cMod.classList.add('open'));
       };
       cards.forEach(c => {
-        c.addEventListener('click', e => { if (!e.target.closest('a')) pick(c) });
-        c.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('a')) { e.preventDefault(); pick(c) } });
+        c.addEventListener('click', e => { if (!e.target.closest('a')) openCert(c) });
+        c.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('a')) { e.preventDefault(); openCert(c) } });
       });
-      document.addEventListener('click', e => { if (pinned && !e.target.closest('.cert-car')) clearPin() });
-      document.addEventListener('keydown', e => { if (pinned && e.key === 'Escape') clearPin() });
-      cP.onclick = () => { clearPin(); go(-1) };
-      cN.onclick = () => { clearPin(); go(1) };
+      cMClose?.addEventListener('click', closeCert);
+      cMod?.addEventListener('click', e => { if (e.target === cMod) closeCert() });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && cMod?.classList.contains('open')) closeCert() });
+      cP.onclick = () => go(-1);
+      cN.onclick = () => go(1);
     }
     if (!rm && scrollY < 10) {
       let cancel = false;
@@ -3508,7 +3874,107 @@
         dt.classList.add('swap');
         setTimeout(() => { ri = (ri + 1) % roles.length; rt.textContent = roles[ri]; dt.classList.remove('swap') }, 260);
       }, 3600);
-    }</script>
+    }
+    const CASES = {
+      pathner: {
+        title: 'PathNER', meta: 'SIH 2026 · Problem ID 26028', img: 'certs/sih-2026-demo.jpg',
+        problem: 'Logistics and freight operators across North East India face sudden road disruptions, terrain bottlenecks, and fragmented route visibility.',
+        solution: 'Built a smart logistics routing platform with Flask backend APIs that tracks road disruptions and recommends alternate multimodal freight paths.',
+        stack: ['Python', 'Flask', 'REST APIs', 'Multimodal Routing'],
+        gh: 'https://github.com/rudraprasadrout/NER_Smart_logistic_AI_Platform_UpWorld_Devs_SIH_2026',
+        live: '#top'
+      },
+      swachhlens: {
+        title: 'SwachhLens', meta: 'Top 8 / 3,700+ Teams · TechNova 3.0', img: 'certs/technova-team.jpg',
+        problem: 'Civic waste reports frequently suffer from duplicate complaints, unblurred citizen faces or license plates, and language barriers.',
+        solution: 'Built a privacy-first civic vision triage workflow using Mistral Pixtral for waste classification, OpenCV YuNet/Haar for automatic face & plate blurring, 20m geolocation deduplication, and English, Odia & Hindi voice/text support.',
+        stack: ['Mistral Pixtral', 'OpenCV (YuNet / Haar)', 'Geolocation Dedup', 'Python', 'Multilingual Voice & UI'],
+        gh: 'https://github.com/rudraprasadrout/swatchha_lense_technova_3.0_UpworldDevs',
+        live: '#top'
+      },
+      cricscore: {
+        title: 'CRICSCORE', meta: 'Live 1st-Innings Projection', img: 'projects/cricscore.jpg',
+        problem: 'Mid-innings cricket viewers and analysts need a live estimate of final 1st-innings totals as overs, wickets, and run rate shift every ball.',
+        solution: 'Trained a Linear Regression forecasting pipeline on historical venue and match delivery data, served through an interactive Streamlit interface.',
+        stack: ['Python', 'scikit-learn', 'Linear Regression', 'Streamlit'],
+        gh: 'https://github.com/rudraprasadrout/Cricket_score_predictor_CRICSCORE',
+        live: '#top'
+      },
+      heartsense: {
+        title: 'HeartSense AI', meta: '92.59% Accuracy · 91.34% ROC-AUC', img: 'projects/heartsense.png',
+        problem: 'Early cardiovascular risk screening requires evaluating multiple clinical biomarkers quickly while keeping model confidence transparent.',
+        solution: 'Trained a Logistic Regression classifier across 13 clinical parameters (92.59% accuracy, 91.34% ROC-AUC) and served real-time predictions via Flask API & TailwindCSS.',
+        stack: ['Python', 'scikit-learn', 'Logistic Regression', 'Flask', 'TailwindCSS'],
+        gh: 'https://github.com/rudraprasadrout/HeartDiseasePredictor',
+        live: '#top'
+      },
+      cityzen: {
+        title: 'CityZen', meta: 'SIH 2025 Top 50 · Civic Data Platform', img: 'projects/cityzen.jpg',
+        problem: 'Citizen civic complaints often get lost without structured categorization, priority routing, or spatial visibility for administrators.',
+        solution: 'Designed a multilingual citizen grievance reporting and analytics platform (SIH 2025 Top 50 university qualifier) turning complaints into actionable heatmaps and routed workflows.',
+        stack: ['Python', 'Data Analytics', 'Geospatial Heatmaps', 'Multilingual UI'],
+        gh: 'https://github.com/rudraprasadrout',
+        live: '#top'
+      },
+      laptop: {
+        title: 'Laptop Predictor', meta: 'XGBoost Pipeline · Live on Render', img: 'projects/laptop-predictor.png',
+        problem: 'Used and retail laptop pricing depends on messy, heterogeneous hardware spec sheets (CPU, GPU, RAM, display, weight) that are hard to price consistently.',
+        solution: 'Engineered a scikit-learn ColumnTransformer preprocessing pipeline paired with Random Forest and XGBoost regressors, deployed live on Render via Streamlit.',
+        stack: ['Python', 'XGBoost', 'Random Forest', 'ColumnTransformer', 'Streamlit'],
+        gh: 'https://github.com/rudraprasadrout/laptop-price-predictor',
+        live: 'https://laptop-price-predictor-a58u.onrender.com'
+      }
+    };
+    const prTrk = document.getElementById('projTrack'), pP = document.getElementById('pPrev'), pN = document.getElementById('pNext');
+    if (prTrk && pP && pN) {
+      const pCards = [...prTrk.querySelectorAll('.p-card')];
+      const pStep = () => { const c = pCards[0]; return c ? c.getBoundingClientRect().width + 22 : 360 };
+      const pGo = d => { if (d > 0 && prTrk.scrollLeft + prTrk.clientWidth >= prTrk.scrollWidth - 8) prTrk.scrollTo({ left: 0, behavior: 'smooth' }); else prTrk.scrollBy({ left: d * pStep(), behavior: 'smooth' }) };
+      let pTm = null;
+      const pStart = () => { if (!rm && !pTm) pTm = setInterval(() => pGo(1), 3600) };
+      const pStop = () => { clearInterval(pTm); pTm = null };
+      pP.onclick = () => { pStop(); pGo(-1); pStart() };
+      pN.onclick = () => { pStop(); pGo(1); pStart() };
+      prTrk.addEventListener('mouseenter', pStop);
+      prTrk.addEventListener('mouseleave', pStart);
+      prTrk.addEventListener('focusin', pStop);
+      prTrk.addEventListener('focusout', pStart);
+      prTrk.addEventListener('touchstart', pStop, { passive: true });
+      prTrk.addEventListener('touchend', pStart, { passive: true });
+      pStart();
+    }
+    const csMod = document.getElementById('caseModal'), csT = document.getElementById('caseMTitle'), csB = document.getElementById('caseMBody'), csM = document.getElementById('caseMMeta'), csGh = document.getElementById('caseMGh'), csLv = document.getElementById('caseMLive'), csCl = document.getElementById('caseMClose');
+    const closeCase = () => { if (!csMod) return; csMod.classList.remove('open'); setTimeout(() => { csMod.hidden = true; csB.innerHTML = '' }, 220) };
+    const openCase = key => {
+      const d = CASES[key]; if (!d || !csMod) return;
+      csT.textContent = d.title; csM.textContent = d.meta;
+      csGh.href = d.gh; csLv.style.display = d.live ? 'inline-flex' : 'none'; if (d.live) csLv.href = d.live;
+      csB.innerHTML = `<div class="case-grid"><div class="case-shot"><img src="${d.img}" alt="${d.title}"></div><div class="case-block"><h4>Problem</h4><p>${d.problem}</p></div><div class="case-block"><h4>Solution</h4><p>${d.solution}</p></div><div class="case-block"><h4>What We Used</h4><div class="case-stack">${d.stack.map(s => `<span>${s}</span>`).join('')}</div></div></div>`;
+      csMod.hidden = false; requestAnimationFrame(() => csMod.classList.add('open'));
+    };
+    document.querySelectorAll('.case-btn').forEach(b => b.addEventListener('click', () => openCase(b.dataset.case)));
+    document.querySelectorAll('.p-card .p-shot').forEach(s => s.addEventListener('click', () => { const b = s.closest('.p-card')?.querySelector('.case-btn'); if (b) openCase(b.dataset.case) }));
+    csCl?.addEventListener('click', closeCase);
+    csMod?.addEventListener('click', e => { if (e.target === csMod) closeCase() });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && csMod?.classList.contains('open')) closeCase() });
+    const tExp = document.getElementById('tabExp'), tEdu = document.getElementById('tabEdu'), pExp = document.getElementById('panelExp'), pEdu = document.getElementById('panelEdu');
+    const setExpTab = which => {
+      const isEdu = which === 'edu';
+      if (tExp && tEdu && pExp && pEdu) {
+        tExp.classList.toggle('on', !isEdu); tExp.setAttribute('aria-selected', String(!isEdu));
+        tEdu.classList.toggle('on', isEdu); tEdu.setAttribute('aria-selected', String(isEdu));
+        pExp.hidden = isEdu; pEdu.hidden = !isEdu;
+      }
+    };
+    tExp?.addEventListener('click', () => setExpTab('exp'));
+    tEdu?.addEventListener('click', () => setExpTab('edu'));
+    document.querySelectorAll('a[href="#education"],a[href="#experience"]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      setExpTab(a.hash === '#education' ? 'edu' : 'exp');
+      document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' });
+    }));
+    if (location.hash === '#education') setExpTab('edu');
+    </script>
 </body>
 
 </html>
